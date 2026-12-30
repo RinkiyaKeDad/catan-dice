@@ -13,6 +13,7 @@ import { Die } from './components/Die'
 import { Tally } from './components/Tally'
 import { Summary } from './components/Summary'
 import { Setup } from './components/Setup'
+import { FairBoard } from './components/FairBoard'
 import { useWakeLock } from './useWakeLock'
 
 const ROLL_MS = 520
@@ -20,7 +21,7 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 
 export function App() {
   const [game, setGame] = useState<Game>(() => loadGame() ?? newGame())
-  const [view, setView] = useState<'play' | 'summary'>(() => (game.endedAt ? 'summary' : 'play'))
+  const [view, setView] = useState<'play' | 'summary' | 'board'>(() => (game.endedAt ? 'summary' : 'play'))
   const [setupOpen, setSetupOpen] = useState(() => loadGame() === null)
   const [rolling, setRolling] = useState(false)
   const [faces, setFaces] = useState<[number, number]>(() => {
@@ -31,7 +32,7 @@ export function App() {
 
   useEffect(() => saveGame(game), [game])
   useEffect(() => () => window.clearInterval(timer.current), [])
-  useWakeLock(view === 'play')
+  useWakeLock(view !== 'summary')
 
   const last = game.rolls.at(-1)
   const sum = last ? last.a + last.b : undefined
@@ -97,9 +98,14 @@ export function App() {
     <Setup
       initialPlayers={game.players}
       onStart={start}
+      onBoard={() => setView('board')}
       onCancel={game.rolls.length || game.endedAt ? () => setSetupOpen(false) : undefined}
     />
   )
+
+  if (view === 'board') {
+    return <FairBoard players={game.players.length} onBack={() => setView(game.endedAt ? 'summary' : 'play')} />
+  }
 
   if (view === 'summary') {
     return (
@@ -137,15 +143,20 @@ export function App() {
             </span>
           )}
         </div>
-        <button
-          className="btn btn--ghost btn--sm"
-          onClick={() => {
-            setGame({ ...game, endedAt: Date.now() })
-            setView('summary')
-          }}
-        >
-          End game
-        </button>
+        <div className="bar__actions">
+          <button className="btn btn--ghost btn--sm" onClick={() => setView('board')}>
+            Board
+          </button>
+          <button
+            className="btn btn--ghost btn--sm"
+            onClick={() => {
+              setGame({ ...game, endedAt: Date.now() })
+              setView('summary')
+            }}
+          >
+            End game
+          </button>
+        </div>
       </header>
 
       <button className="stage" onClick={roll} aria-label={next ? `Roll for ${next}` : 'Roll the dice'}>

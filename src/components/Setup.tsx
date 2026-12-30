@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
-type Props = { initialPlayers: string[]; onStart: (players: string[]) => void; onCancel?: () => void }
+type Props = {
+  initialPlayers: string[]
+  onStart: (players: string[]) => void
+  onBoard: () => void
+  onCancel?: () => void
+}
 
-export function Setup({ initialPlayers, onStart, onCancel }: Props) {
+export function Setup({ initialPlayers, onStart, onBoard, onCancel }: Props) {
   const [players, setPlayers] = useState<string[]>(initialPlayers)
   const [draft, setDraft] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -75,6 +80,9 @@ export function Setup({ initialPlayers, onStart, onCancel }: Props) {
           }}
         >
           Start game
+        </button>
+        <button className="btn btn--ghost" onClick={onBoard}>
+          Set up a fair board
         </button>
         {onCancel && (
           <button className="btn btn--ghost" onClick={onCancel}>

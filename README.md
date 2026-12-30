@@ -8,6 +8,7 @@ A mobile-first dice roller for Catan. It keeps a live tally of how often each nu
 - Undo the last roll
 - End the game to see stats: each number against its odds, the hottest and coldest numbers, 7s, the longest run without a 7, doubles, and per-player numbers
 - The game is saved on the device, and the screen stays awake while you play
+- **Fair boards:** makes three at a time for 3 or 4 players, and shows how often each seat won on them in test games
 - Installable to the home screen and works offline once it's been loaded
 
 ## How the dice work
@@ -29,6 +30,12 @@ Each roll is two independent dice, so totals follow the same odds as real dice: 
 
 Each face came up between 16.61% and 16.71% of the time, against 16.67% for a fair die. The small differences are normal random variation and change slightly on every run. Over a single game of 60–80 rolls the counts can stray much further from the odds. The live tally and the end-of-game stats show that gap.
 
+## Fair boards
+
+Tap **Board** to get three boards, new every time. A board is fair when turn order doesn't decide who wins, so the app has bots play thousands of games on candidate boards and keeps the ones where every seat wins about equally often.
+
+In testing, this halved the gap between seats compared with a plain shuffle for the play styles it tests with. For other styles the gain was smaller, about a sixth. [How it works, the research behind it, and the full results](docs/fair-boards.md).
+
 ## Develop
 
 ```sh
@@ -36,6 +43,7 @@ npm install
 npm run dev      # served on your LAN too, so you can open it on your phone
 npm run build    # outputs static files to dist/
 npm run simulate # checks the dice against fair-dice odds (1,000,000 rolls)
+npm run test:boards # compares ways of making boards by how evenly each seat wins
 ```
 
 `dist/` is a static site and can be deployed to Netlify, GitHub Pages, and similar hosts.

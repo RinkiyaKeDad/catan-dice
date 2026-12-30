@@ -567,6 +567,215 @@ button {
   font-weight: 600;
 }
 
+/* ---------- Fair board ---------- */
+
+.bar__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.board {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) var(--gutter) calc(env(safe-area-inset-bottom) + 28px);
+  line-height: 1.5;
+}
+
+.board h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.board h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 28px 0 4px;
+}
+
+.board p {
+  margin: 8px 0;
+}
+
+.board ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.board a {
+  color: var(--wheat);
+}
+
+.board .note {
+  font-size: 0.875rem;
+}
+
+.board__make {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.choice {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 14px;
+  background: var(--deep);
+  border-radius: 999px;
+}
+
+.choice button {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px;
+  background: none;
+  color: var(--mist);
+  font-weight: 600;
+}
+
+.choice button[aria-pressed='true'] {
+  background: var(--foam);
+  color: var(--ink);
+}
+
+.working {
+  min-height: 50dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.working progress {
+  width: 200px;
+  accent-color: var(--wheat);
+}
+
+.seats {
+  display: flex;
+  margin: 8px 0;
+}
+
+.seats div {
+  flex: 1;
+}
+
+.seats dt {
+  color: var(--mist);
+  font-size: 0.875rem;
+}
+
+.seats dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.map {
+  display: block;
+  width: calc(100% + 24px);
+  margin: 8px -12px 0;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.hex polygon {
+  stroke: var(--parchment);
+  stroke-width: 0.07;
+  stroke-linejoin: round;
+}
+
+.hex--brick polygon,
+.harbour--brick circle {
+  fill: #b5482f;
+}
+
+.hex--lumber polygon,
+.harbour--lumber circle {
+  fill: #2c6a3e;
+}
+
+.hex--wool polygon,
+.harbour--wool circle {
+  fill: #a5cf68;
+}
+
+.hex--grain polygon,
+.harbour--grain circle {
+  fill: #f0b93a;
+}
+
+.hex--ore polygon,
+.harbour--ore circle {
+  fill: #59626f;
+}
+
+.hex--desert polygon {
+  fill: #dcc79a;
+}
+
+.hex__name {
+  font-size: 0.27px;
+  fill: var(--ink);
+}
+
+.harbour text {
+  font-size: 0.3px;
+  fill: var(--ink);
+}
+
+.harbour .harbour__kind {
+  font-size: 0.2px;
+}
+
+.hex--brick .hex__name,
+.hex--lumber .hex__name,
+.hex--ore .hex__name,
+.harbour--brick text,
+.harbour--lumber text,
+.harbour--ore text {
+  fill: #fff;
+}
+
+.harbour path {
+  fill: none;
+  stroke: var(--parchment);
+  stroke-width: 0.07;
+}
+
+.harbour circle {
+  stroke: var(--parchment);
+  stroke-width: 0.05;
+}
+
+.harbour--any circle {
+  fill: var(--parchment);
+}
+
+.chit circle {
+  fill: var(--parchment);
+}
+
+.chit text {
+  font-size: 0.42px;
+  fill: var(--ink);
+}
+
+.chit .chit__pip {
+  fill: var(--ink);
+}
+
+.chit--hot text,
+.chit--hot .chit__pip {
+  fill: #b3271b;
+}
+
 /* ---------- Setup sheet ---------- */
 
 .sheet {
